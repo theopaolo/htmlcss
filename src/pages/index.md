@@ -1,3 +1,8 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+title: Introduction au developpement web
+---
+
 # Introduction au développement web
 
 ## Bienvenue
@@ -27,14 +32,14 @@ Suis les fiches dans cet ordre :
 
 | #   | Fiche                                          | Contenu                                                 |
 | --- | ---------------------------------------------- | ------------------------------------------------------- |
-| 1   | [fonctionnement-web.md](fonctionnement-web.md) | Comment fonctionne le web : client/serveur, HTTP, URLs  |
-| 2   | [chemins.md](chemins.md)                       | Chemins relatifs/absolus, arborescence de fichiers      |
-| 3   | [organiser.md](organiser.md)                   | Structure d'un projet web                               |
-| 4   | [htmlcss.md](htmlcss.md)                       | Bases du HTML et CSS                                    |
-| 5   | [css/variables.md](css/variables-css.md)       | Variables CSS (custom properties)                       |
-| 6   | [css/organiser.md](css/organiser-css.md)       | Découper son CSS en plusieurs fichiers                  |
-| 7   | [css/responsive.md](css/responsive.md)         | Responsive design : media queries et approches modernes |
-| 8   | [git.md](git.md)                               | Contrôle de version avec Git                            |
+| 1   | [fonctionnement-web](/fonctionnement-web/)     | Comment fonctionne le web : client/serveur, HTTP, URLs  |
+| 2   | [chemins](/chemins/)                           | Chemins relatifs/absolus, arborescence de fichiers      |
+| 3   | [organiser](/organiser/)                       | Structure d'un projet web                               |
+| 4   | [htmlcss](/htmlcss/)                           | Bases du HTML et CSS                                    |
+| 5   | [css/variables](/css/variables/)               | Variables CSS (custom properties)                       |
+| 6   | [css/organiser](/css/organiser/)               | Découper son CSS en plusieurs fichiers                  |
+| 7   | [css/responsive](/css/responsive/)             | Responsive design : media queries et approches modernes |
+| 8   | [git](/git/)                                   | Contrôle de version avec Git                            |
 
 ---
 

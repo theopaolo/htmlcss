@@ -1,3 +1,8 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+title: HTML et CSS
+---
+
 # HTML et CSS
 
 Le HTML et CSS sont deux langages essentiels pour le développement web.

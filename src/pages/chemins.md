@@ -1,3 +1,8 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+title: Chemins et arborescence de fichiers
+---
+
 # Chemins et arborescence de fichiers
 
 Dans cette fiche, nous allons parler des **chemins** (_paths_ en anglais), du **terminal** ou **ligne de commande** (CLI - Command Line Interface). Il est important de comprendre comment s'organisent les fichiers dans un serveur, c'est-à-dire un ordinateur comme celui sur lequel vous travaillez.

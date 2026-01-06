@@ -1,3 +1,8 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+title: Comment fonctionne le web
+---
+
 # Comment fonctionne le web
 
 Avant d'écrire du code, il est utile de comprendre _où_ ce code s'exécute et _comment_ il arrive jusqu'à l'écran de l'utilisateur.

@@ -1,3 +1,8 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+title: Git - Controle de version
+---
+
 # Git — Contrôle de version
 
 ## Qu'est-ce que Git ?

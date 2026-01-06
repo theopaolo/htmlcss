@@ -1,3 +1,8 @@
+---
+layout: ../../layouts/MarkdownLayout.astro
+title: Organiser son CSS en plusieurs fichiers
+---
+
 # Organiser son CSS en plusieurs fichiers
 
 ## Pourquoi découper son CSS ?

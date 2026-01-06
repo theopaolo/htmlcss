@@ -1,3 +1,8 @@
+---
+layout: ../../layouts/MarkdownLayout.astro
+title: Responsive Design - Adapter son site a tous les ecrans
+---
+
 # Responsive Design — Adapter son site à tous les écrans
 
 ## Pourquoi le responsive ?

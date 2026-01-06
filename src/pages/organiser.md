@@ -1,3 +1,8 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+title: Organiser un projet web
+---
+
 # Organiser un projet web
 
 ## Pourquoi l'organisation est importante ?
@@ -267,4 +272,4 @@ Maintenant que tu sais organiser un projet, tu vas apprendre à :
 - **Partager ton code** sur GitHub
 - **Collaborer** avec d'autres développeurs
 
-Voir la fiche [Git - Contrôle de version](git.md)
+Voir la fiche [Git - Contrôle de version](/git/)

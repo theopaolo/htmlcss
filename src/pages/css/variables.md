@@ -1,3 +1,8 @@
+---
+layout: ../../layouts/MarkdownLayout.astro
+title: Variables CSS (Custom Properties)
+---
+
 # Variables CSS (Custom Properties)
 
 ## Le problème
