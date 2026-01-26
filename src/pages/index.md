@@ -68,6 +68,7 @@ Un développeur qui maîtrise les fondamentaux _et_ sait utiliser l'IA sera touj
 ## Comment utiliser l'IA pendant ce cours
 
 L'IA n'est pas interdite. Mais elle doit rester un **outil d'apprentissage**, pas un distributeur de réponses.
+Si vous utlisez des agends dans vos étiteur, comme Claude-code, Codex, Antigravity il est fortement conseiller d'ajouter le suivant [AGENT.md](https://gist.github.com/1cg/a6c6f2276a1fe5ee172282580a44a7ac)
 
 ### La règle : chercher d'abord, IA ensuite
 

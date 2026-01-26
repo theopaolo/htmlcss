@@ -3,10 +3,9 @@ layout: ../layouts/MarkdownLayout.astro
 title: Git - Controle de version
 ---
 
-# Git — Contrôle de version
+# Git et le contrôle de version
 
 ## Qu'est-ce que Git ?
-
 Git est un logiciel de **contrôle de version** développé par Linus Torvalds, le créateur du noyau Linux. Il permet de collaborer à plusieurs sur du code.
 
 ## Pourquoi Git ?
@@ -78,8 +77,6 @@ Cette identité sera attachée à chaque commit que tu feras.
 ```bash
 git config --list
 ```
-
----
 
 ## Les 4 commandes essentielles
 
@@ -192,8 +189,6 @@ git add .                               # Prépare les changements
 git commit -m "Ajoute le formulaire de contact"
 git push                                # Envoie sur GitHub
 ```
-
----
 
 ## Le .gitignore — Règles essentielles
 
