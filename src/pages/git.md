@@ -1,11 +1,12 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
-title: Git - Controle de version
+title: Git — Contrôle de version
 ---
 
-# Git et le contrôle de version
+# Git — Contrôle de version
 
 ## Qu'est-ce que Git ?
+
 Git est un logiciel de **contrôle de version** développé par Linus Torvalds, le créateur du noyau Linux. Il permet de collaborer à plusieurs sur du code.
 
 ## Pourquoi Git ?
@@ -78,11 +79,11 @@ Cette identité sera attachée à chaque commit que tu feras.
 git config --list
 ```
 
-## Les 4 commandes essentielles
+---
 
-Pour 90% de ton travail quotidien, tu n'as besoin que de ces commandes :
+## Les commandes essentielles
 
-### 1. Voir l'état du projet
+### Voir l'état du projet
 
 ```bash
 git status
@@ -96,7 +97,7 @@ Cette commande te dit :
 
 **Utilise `git status` souvent.** C'est ta boussole.
 
-### 2. Préparer des fichiers (staging)
+### Préparer des fichiers (staging)
 
 ```bash
 git add index.html          # Ajoute un fichier spécifique
@@ -104,7 +105,7 @@ git add css/                # Ajoute tout un dossier
 git add .                   # Ajoute tout ce qui a changé
 ```
 
-### 3. Créer un commit (prendre la photo)
+### Créer un commit (prendre la photo)
 
 ```bash
 git commit -m "Ajoute la page d'accueil"
@@ -112,7 +113,7 @@ git commit -m "Ajoute la page d'accueil"
 
 Le message entre guillemets décrit ce que tu as fait. C'est important — tu te remercieras dans 6 mois.
 
-### 4. Envoyer vers GitHub
+### Envoyer vers GitHub
 
 ```bash
 git push
@@ -120,11 +121,19 @@ git push
 
 Synchronise tes commits locaux avec le serveur distant.
 
+### Récupérer les modifications depuis GitHub
+
+```bash
+git pull
+```
+
+Récupère les commits faits par d'autres (ou par toi depuis une autre machine).
+
 ---
 
-## Workflow complet : ton premier projet
+## Deux façons de démarrer un projet
 
-### Étape 1 : Créer le projet
+### Option 1 : Créer un nouveau projet (git init)
 
 ```bash
 mkdir mon-site
@@ -133,6 +142,283 @@ git init
 ```
 
 `git init` crée un dossier caché `.git/` qui contient tout l'historique.
+
+### Option 2 : Récupérer un projet existant (git clone)
+
+```bash
+git clone https://github.com/utilisateur/projet.git
+```
+
+Cette commande :
+
+1. Crée un dossier `projet/`
+2. Télécharge tout l'historique Git
+3. Configure automatiquement le lien vers GitHub
+
+**Exemple concret :**
+
+```bash
+# Cloner un repo
+git clone https://github.com/facebook/react.git
+
+# Entrer dans le dossier
+cd react
+
+# Tu as maintenant tout le code et tout l'historique
+git log --oneline
+```
+
+**Cloner dans un dossier avec un nom différent :**
+
+```bash
+git clone https://github.com/utilisateur/projet.git mon-dossier
+```
+
+---
+
+## Les branches
+
+### Qu'est-ce qu'une branche ?
+
+Une branche est une **ligne de développement parallèle**. Par défaut, tu travailles sur la branche `main`.
+
+```
+        A---B---C  (feature)
+       /
+  D---E---F---G  (main)
+```
+
+Les branches permettent de :
+
+- Développer une fonctionnalité sans casser le code principal
+- Tester des idées en toute sécurité
+- Collaborer à plusieurs sur différentes parties du projet
+
+### Voir les branches
+
+```bash
+git branch              # Liste les branches locales
+git branch -a           # Liste toutes les branches (locales + distantes)
+```
+
+La branche active est marquée d'un `*`.
+
+### Créer une branche
+
+```bash
+git branch ma-feature
+```
+
+Crée une branche mais ne change pas de branche.
+
+### Changer de branche
+
+**Méthode moderne (Git 2.23+) :**
+
+```bash
+git switch ma-feature           # Passer à une branche existante
+git switch -c nouvelle-feature  # Créer ET passer à une nouvelle branche
+```
+
+**Méthode classique :**
+
+```bash
+git checkout ma-feature           # Passer à une branche existante
+git checkout -b nouvelle-feature  # Créer ET passer à une nouvelle branche
+```
+
+`git switch` est plus clair car il fait une seule chose. `git checkout` est plus ancien et a plusieurs usages (ce qui peut prêter à confusion).
+
+### Workflow de branche typique
+
+```bash
+# 1. Créer et passer sur une nouvelle branche
+git switch -c feature/formulaire-contact
+
+# 2. Travailler, commiter...
+git add .
+git commit -m "Ajoute le formulaire de contact"
+
+# 3. Pousser la branche sur GitHub
+git push -u origin feature/formulaire-contact
+
+# 4. Revenir sur main
+git switch main
+
+# 5. Fusionner la feature (ou faire une Pull Request sur GitHub)
+git merge feature/formulaire-contact
+
+# 6. Supprimer la branche devenue inutile
+git branch -d feature/formulaire-contact
+```
+
+### Nommer ses branches
+
+Conventions courantes :
+
+| Préfixe     | Usage                   | Exemple                  |
+| ----------- | ----------------------- | ------------------------ |
+| `feature/`  | Nouvelle fonctionnalité | `feature/dark-mode`      |
+| `fix/`      | Correction de bug       | `fix/menu-mobile`        |
+| `refactor/` | Refactorisation         | `refactor/css-variables` |
+
+---
+
+## Les remotes (dépôts distants)
+
+### Qu'est-ce qu'un remote ?
+
+Un **remote** est un dépôt Git hébergé sur un serveur (GitHub, GitLab, etc.). C'est la copie "en ligne" de ton projet.
+
+Par convention, le remote principal s'appelle `origin`.
+
+### Voir les remotes configurés
+
+```bash
+git remote              # Liste les noms des remotes
+git remote -v           # Liste avec les URLs (fetch et push)
+```
+
+Exemple de sortie :
+
+```
+origin  https://github.com/ton-nom/mon-projet.git (fetch)
+origin  https://github.com/ton-nom/mon-projet.git (push)
+```
+
+### Connecter un repo local à un remote existant
+
+Si tu as créé ton projet avec `git init` et que tu veux le lier à un repo GitHub :
+
+```bash
+# Ajouter un remote nommé "origin"
+git remote add origin https://github.com/ton-nom/mon-projet.git
+
+# Vérifier que c'est bien configuré
+git remote -v
+
+# Premier push (avec -u pour configurer le tracking)
+git push -u origin main
+```
+
+Le flag `-u` (ou `--set-upstream`) lie ta branche locale `main` à la branche distante `origin/main`. Après ça, tu peux simplement faire `git push` sans préciser le remote.
+
+### Changer l'URL d'un remote
+
+Si tu as fait une faute de frappe ou si le repo a été déplacé :
+
+```bash
+git remote set-url origin https://github.com/nouveau-nom/nouveau-projet.git
+```
+
+### Renommer un remote
+
+```bash
+git remote rename origin ancien-origin
+```
+
+### Supprimer un remote
+
+```bash
+git remote remove origin
+```
+
+---
+
+## Travailler avec plusieurs remotes
+
+### Pourquoi plusieurs remotes ?
+
+Cas courants :
+
+- **Fork** : Tu contribues à un projet open source — tu as ton fork (`origin`) et le projet original (`upstream`)
+- **Déploiement** : Un remote pour le code (`origin`), un autre pour la production (`production`)
+- **Backup** : Ton code sur GitHub (`origin`) et une copie sur GitLab (`gitlab`)
+
+### Ajouter un second remote
+
+```bash
+# Ajouter le repo original d'un projet forké
+git remote add upstream https://github.com/auteur-original/projet.git
+
+# Vérifier
+git remote -v
+```
+
+Sortie :
+
+```
+origin    https://github.com/ton-nom/projet.git (fetch)
+origin    https://github.com/ton-nom/projet.git (push)
+upstream  https://github.com/auteur-original/projet.git (fetch)
+upstream  https://github.com/auteur-original/projet.git (push)
+```
+
+### Push/Pull vers un remote spécifique
+
+```bash
+# Push vers origin (par défaut)
+git push origin main
+
+# Push vers un autre remote
+git push gitlab main
+
+# Pull depuis upstream
+git pull upstream main
+```
+
+### Workflow fork typique (contribution open source)
+
+```bash
+# 1. Cloner ton fork
+git clone https://github.com/ton-nom/projet-forke.git
+cd projet-forke
+
+# 2. Ajouter le repo original comme "upstream"
+git remote add upstream https://github.com/auteur-original/projet.git
+
+# 3. Créer une branche pour ta contribution
+git switch -c feature/ma-contribution
+
+# 4. Travailler, commiter...
+git add .
+git commit -m "Ajoute une nouvelle fonctionnalité"
+
+# 5. Pousser vers TON fork
+git push origin feature/ma-contribution
+
+# 6. Créer une Pull Request sur GitHub (interface web)
+
+# 7. Plus tard, synchroniser avec l'original
+git switch main
+git pull upstream main
+git push origin main
+```
+
+### Récapitulatif des commandes remote
+
+| Commande                               | Action                            |
+| -------------------------------------- | --------------------------------- |
+| `git remote`                           | Lister les remotes                |
+| `git remote -v`                        | Lister avec les URLs              |
+| `git remote add <nom> <url>`           | Ajouter un remote                 |
+| `git remote remove <nom>`              | Supprimer un remote               |
+| `git remote rename <ancien> <nouveau>` | Renommer un remote                |
+| `git remote set-url <nom> <url>`       | Changer l'URL d'un remote         |
+| `git push <remote> <branche>`          | Pousser vers un remote spécifique |
+| `git pull <remote> <branche>`          | Tirer depuis un remote spécifique |
+
+---
+
+## Workflow complet : nouveau projet
+
+### Étape 1 : Créer le projet
+
+```bash
+mkdir mon-site
+cd mon-site
+git init
+```
 
 ### Étape 2 : Créer le .gitignore (AVANT tout commit)
 
@@ -189,6 +475,8 @@ git add .                               # Prépare les changements
 git commit -m "Ajoute le formulaire de contact"
 git push                                # Envoie sur GitHub
 ```
+
+---
 
 ## Le .gitignore — Règles essentielles
 
@@ -303,13 +591,57 @@ git checkout -- fichier.txt   # Annule les modifs d'un fichier
 git checkout -- .             # Annule tout (ATTENTION: irréversible)
 ```
 
+Ou avec la syntaxe moderne :
+
+```bash
+git restore fichier.txt       # Annule les modifs d'un fichier
+git restore .                 # Annule tout
+```
+
 ### "Je veux voir ce qui a changé"
 
 ```bash
 git diff                      # Différences non stagées
 git diff --staged             # Différences stagées
 git log --oneline             # Historique condensé
+git log --oneline --graph     # Historique avec visualisation des branches
 ```
+
+### "Je suis sur la mauvaise branche"
+
+```bash
+# Si tu n'as pas encore commité
+git stash                     # Met de côté tes modifications
+git switch bonne-branche      # Change de branche
+git stash pop                 # Récupère tes modifications
+
+# Si tu as déjà commité sur la mauvaise branche
+# (plus avancé, cherche "git cherry-pick" ou "git rebase")
+```
+
+---
+
+## Récapitulatif des commandes
+
+| Commande                      | Action                              |
+| ----------------------------- | ----------------------------------- |
+| `git init`                    | Initialiser un nouveau repo         |
+| `git clone <url>`             | Cloner un repo existant             |
+| `git status`                  | Voir l'état des fichiers            |
+| `git add <fichier>`           | Ajouter au staging                  |
+| `git commit -m "message"`     | Créer un commit                     |
+| `git push`                    | Envoyer vers le serveur distant     |
+| `git pull`                    | Récupérer depuis le serveur distant |
+| `git branch`                  | Lister les branches                 |
+| `git switch <branche>`        | Changer de branche                  |
+| `git switch -c <branche>`     | Créer et changer de branche         |
+| `git merge <branche>`         | Fusionner une branche               |
+| `git log --oneline`           | Voir l'historique                   |
+| `git diff`                    | Voir les modifications              |
+| `git restore <fichier>`       | Annuler les modifications           |
+| `git remote -v`               | Voir les remotes configurés         |
+| `git remote add <nom> <url>`  | Ajouter un remote                   |
+| `git push <remote> <branche>` | Pousser vers un remote spécifique   |
 
 ---
 
@@ -321,6 +653,7 @@ VS Code intègre Git visuellement :
 2. **+** à côté d'un fichier — équivalent de `git add`
 3. **Message + ✓** — équivalent de `git commit`
 4. **... → Push** — équivalent de `git push`
+5. **Barre inférieure** — affiche la branche actuelle, clic pour changer
 
 Apprends d'abord les commandes en terminal. Utilise ensuite l'interface VS Code pour gagner du temps.
 
@@ -331,10 +664,13 @@ Apprends d'abord les commandes en terminal. Utilise ensuite l'interface VS Code 
 - [Git - Documentation officielle (FR)](https://git-scm.com/book/fr/v2)
 - [Oh Shit, Git!?!](https://ohshitgit.com/fr) — solutions aux erreurs courantes
 - [Visualizing Git](https://git-school.github.io/visualizing-git/) — comprendre Git visuellement
+- [Learn Git Branching](https://learngitbranching.js.org/?locale=fr_FR) — tutoriel interactif sur les branches
 
 ---
 
 ## Exercice pratique
+
+### Partie 1 : Créer un projet
 
 1. Crée un dossier `exercice-git/`
 2. Initialise Git avec `git init`
@@ -342,6 +678,29 @@ Apprends d'abord les commandes en terminal. Utilise ensuite l'interface VS Code 
 4. Crée un `index.html` avec une structure HTML minimale
 5. Fais ton premier commit avec un message clair
 6. Crée un repo sur GitHub et pousse ton code
-7. Modifie `index.html`, puis fais un second commit et push
 
-**Bonus :** Utilise `git log --oneline` pour voir ton historique.
+### Partie 2 : Travailler avec les branches
+
+7. Crée une branche `feature/style` avec `git switch -c feature/style`
+8. Crée un fichier `style.css` et lie-le à ton HTML
+9. Commit tes changements
+10. Reviens sur `main` avec `git switch main`
+11. Vérifie que `style.css` n'existe pas sur `main`
+12. Fusionne la branche : `git merge feature/style`
+13. Vérifie que `style.css` est maintenant sur `main`
+14. Pousse tout sur GitHub
+
+### Partie 3 : Cloner un projet
+
+15. Va sur GitHub et choisis un repo public (ex: un template HTML)
+16. Clone-le avec `git clone <url>`
+17. Explore l'historique avec `git log --oneline`
+
+### Partie 4 : Manipuler les remotes
+
+18. Dans ton projet `exercice-git/`, vérifie les remotes avec `git remote -v`
+19. Ajoute un second remote (peut être fictif) : `git remote add backup https://github.com/ton-nom/backup.git`
+20. Vérifie avec `git remote -v` — tu dois voir `origin` et `backup`
+21. Supprime le remote backup : `git remote remove backup`
+
+**Bonus :** Utilise `git log --oneline --graph --all` pour visualiser les branches.
