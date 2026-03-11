@@ -49,7 +49,7 @@ Les IA génératives (ChatGPT, Claude, Copilot…) peuvent produire du code HTML
 
 ### Ce que l'IA ne peut pas faire à ta place
 
-1. **Comprendre ce que tu construis.** L'IA génère du code, mais c'est toi qui dois savoir _pourquoi_ ce code fonctionne — ou ne fonctionne pas. Sans cette compréhension, tu ne peux ni débugger, ni adapter, ni faire évoluer.
+1. **Comprendre ce que tu construis.** L'IA génère du code, mais c'est toi qui dois savoir _pourquoi_ ce code fonctionne, ou ne fonctionne pas. Sans cette compréhension, tu ne peux ni débugger, ni adapter, ni faire évoluer.
 
 2. **Poser les bonnes questions.** Un prompt efficace suppose que tu saches déjà ce que tu cherches. "Fais-moi un bouton" donne un résultat générique. Savoir demander "un bouton accessible avec état focus visible et transition douce" suppose que tu connaisses ces concepts.
 

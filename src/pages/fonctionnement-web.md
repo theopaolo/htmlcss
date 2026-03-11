@@ -23,7 +23,7 @@ Pour cela, il a créé trois technologies fondamentales :
 | **URL**     | Système d'adresses pour localiser les documents |
 | **HTTP**    | Protocole pour transférer les documents         |
 
-Le premier site web a été mis en ligne le **6 août 1991**. Il expliquait... ce qu'était le World Wide Web.
+Le premier site web a été mis en ligne le **6 août 1991**. Il expliquait simplement ce qu'était le World Wide Web.
 
 ### 1993-1995 — L'explosion
 
@@ -147,9 +147,9 @@ Le serveur répond avec un **code de statut** qui indique si tout s'est bien pas
 
 Le code **côté client** s'exécute dans le navigateur de l'utilisateur :
 
-- **HTML** — Structure le contenu
-- **CSS** — Définit l'apparence
-- **JavaScript** — Ajoute de l'interactivité
+- **HTML** : Structure le contenu
+- **CSS** : Définit l'apparence
+- **JavaScript** : Ajoute de l'interactivité
 
 Ce code est **visible** par l'utilisateur (clic droit → "Afficher le code source").
 
@@ -166,7 +166,7 @@ Ce code est **invisible** pour l'utilisateur — il ne voit que le résultat (le
 
 ### Exemple : une page de profil
 
-1. Tu cliques sur "Mon profil" → requête GET envoyée au serveur
+1. Tu cliques sur "Mon profil" la page `profil.php` est appelée requête GET envoyée au serveur
 2. Le serveur exécute du code PHP/Python qui :
    - Vérifie que tu es connecté
    - Récupère tes informations dans la base de données
@@ -194,7 +194,7 @@ Le HTML que tu vois dans le navigateur a été **généré** par le serveur — 
 - Nécessite un langage back-end et souvent une base de données
 - Exemples : réseaux sociaux, e-commerce, applications web
 
-**Dans ce cours**, tu crées des sites statiques. C'est la base — et c'est suffisant pour beaucoup de projets.
+**Dans ce cours**, tu crées des sites statiques. C'est la base, et c'est suffisant pour beaucoup de projets.
 
 ---
 

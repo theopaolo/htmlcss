@@ -7,7 +7,7 @@ title: Chemins et arborescence de fichiers
 
 Dans cette fiche, nous allons parler des **chemins** (_paths_ en anglais), du **terminal** ou **ligne de commande** (CLI - Command Line Interface). Il est important de comprendre comment s'organisent les fichiers dans un serveur, c'est-à-dire un ordinateur comme celui sur lequel vous travaillez.
 
-L'**arborescence** et les **chemins** sont des notions importantes à clarifier. Ils permettent de comprendre où se trouvent nos fichiers dans une machine ou dans un projet — ce sont les bases de l'architecture d'un projet.
+L'**arborescence** et les **chemins** sont des notions importantes à clarifier. Ils permettent de comprendre où se trouvent nos fichiers dans une machine ou dans un projet, ce sont les bases de l'architecture d'un projet.
 
 ## Nommage des fichiers
 
@@ -38,7 +38,7 @@ Ces règles existent pour des raisons techniques :
 
 - **Pas d'espaces** : les espaces dans les URLs doivent être encodés (`%20`), ce qui complique les chemins
 - **Pas d'accents** : certains serveurs web ne gèrent pas correctement les caractères spéciaux
-- **Minuscules** : Linux distingue `Image.jpg` de `image.jpg` (pas Windows ni Mac) — ça crée des bugs invisibles
+- **Minuscules** : Linux distingue `Image.jpg` de `image.jpg` (pas Windows ni Mac), ça crée des bugs invisibles
 
 ## Qu'est-ce qu'un chemin ?
 
@@ -86,7 +86,7 @@ Un chemin **relatif** indique l'emplacement d'un fichier par rapport à votre po
 
 ### Pourquoi préférer les chemins relatifs ?
 
-Un projet avec des chemins relatifs est **portable** : tu peux le déplacer, le partager, le mettre sur un serveur — les liens fonctionneront toujours.
+Un projet avec des chemins relatifs est **portable** : tu peux le déplacer, le partager, le mettre sur un serveur, les liens fonctionneront toujours.
 
 Avec des chemins absolus comme `/Users/marcel/mon-projet/style.css`, le projet ne marchera que sur l'ordinateur de Marcel.
 
@@ -178,7 +178,7 @@ mon-projet/
 ### Récapitulatif
 
 - Utilise des **chemins relatifs** dans tes projets web
-- Respecte la **casse** (majuscules/minuscules) — Linux y est sensible
+- Respecte la **casse** (majuscules/minuscules), Linux y est sensible
 - Utilise toujours `/` (pas `\`) même sur Windows/`et`\` (utilisez toujours `/` pour le web)
 
 ---

@@ -331,7 +331,7 @@ git remote remove origin
 
 Cas courants :
 
-- **Fork** : Tu contribues à un projet open source — tu as ton fork (`origin`) et le projet original (`upstream`)
+- **Fork** : Tu contribues à un projet open source, tu as ton fork (`origin`) et le projet original (`upstream`)
 - **Déploiement** : Un remote pour le code (`origin`), un autre pour la production (`production`)
 - **Backup** : Ton code sur GitHub (`origin`) et une copie sur GitLab (`gitlab`)
 

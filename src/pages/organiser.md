@@ -65,13 +65,13 @@ mon-projet-web/
 
 ### Fichiers à la racine
 
-**`index.html`** — **OBLIGATOIRE**
+**`index.html`** : **OBLIGATOIRE**
 
 - C'est le **point d'entrée** de votre site
 - Les serveurs web cherchent toujours un fichier `index.html` en premier
 - Exemple : `https://monsite.com/` affiche automatiquement `index.html`
 
-**`README.md`** — Fortement recommandé
+**`README.md`** : Fortement recommandé
 
 - Documente votre projet
 - Explique comment l'installer et l'utiliser
@@ -253,9 +253,9 @@ Site portfolio personnel.
 
 ## Structure
 
-- `/css/` — Feuilles de style
-- `/js/` — Scripts JavaScript
-- `/assets/` — Images et ressources
+- `/css/` : Feuilles de style
+- `/js/` : Scripts JavaScript
+- `/assets/` : Images et ressources
 
 ## Pour commencer
 

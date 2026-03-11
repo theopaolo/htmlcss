@@ -41,7 +41,7 @@ Le **client** c'est la machine de l'utilisateur (votre ordinateur, téléphone, 
 ┌─────────────┐                      ┌─────────────┐
 │   CLIENT    │                      │   SERVEUR   │
 │             │   ── Requête HTTP ──>│             │
-│ (Navigateur)│                      │ (Data center│
+│ (Navigateur)│                      │(Data center)│
 │             │<── Réponse HTML/CSS ─│             │
 └─────────────┘                      └─────────────┘
 ```
